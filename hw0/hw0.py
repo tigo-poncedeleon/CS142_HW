@@ -35,7 +35,9 @@ pos = str
 # easy to avoid.)
 
 def valid_pos(s : str) -> bool:
-    raise NotImplementedError('valid_pos')
+    if len(s) == 2:
+        return ("a" <= s[0] <= "h") and ("1" <= s[1] <= "8") 
+    return False
 
 # -------- main problems
 
@@ -54,7 +56,19 @@ def valid_pos(s : str) -> bool:
 # If p is not a valid chess position, GIGO.
 
 def rook(p : pos) -> set[pos]:
-    raise NotImplementedError('rook')
+    moves = set()
+
+    for col in "abcdefgh":
+        if col != p[0]:
+            moves.add(col + p[1])
+        
+    for row in "12345678":
+        if row != p[1]:
+            moves.add(p[0] + row)
+
+    return moves
+
+
 
 # bishop: produce all locations a bishop could move to from the given
 # location. Assume the board is empty; i.e., there are no obstacles
@@ -62,7 +76,18 @@ def rook(p : pos) -> set[pos]:
 # If p is not a valid chess position, GIGO.
 
 def bishop(p : pos) -> set[pos]:
-    raise NotImplementedError('bishop')
+    moves = set()
+
+    col_num = ord(p[0])
+    row_num = int(p[1])
+
+    for col_char in "abcdefgh":
+        for row_char in "12345678":
+            if col_char + row_char != p:
+                if abs(ord(col_char) - col_num) == abs(int(row_char) - row_num):
+                    moves.add(col_char + row_char)
+
+    return moves
 
 # queen: produce all locations a queen could move to from the given
 # location.  Assume the board is empty; i.e., there are no obstacles
@@ -70,4 +95,5 @@ def bishop(p : pos) -> set[pos]:
 # If p is not a valid chess position, GIGO.
 
 def queen(p : pos) -> set[pos]:
-    raise NotImplementedError('queen')
+    return rook(p) | bishop(p)
+    
