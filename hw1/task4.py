@@ -20,7 +20,9 @@ class Card:
     could be "red", "circle", and "3", respectively.
     """
 
-    def __init__(self, features):
+    features: dict[str, str]
+
+    def __init__(self, features: dict[str, str]) -> None:
         """
         Constructor. Initializes the card with the provided features.
 
@@ -31,14 +33,14 @@ class Card:
         """
         self.features = features.copy()
 
-    def __str__(self):
+    def __str__(self) -> str:
         """
         Returns a string representation of the card.
         """
         s = "[" + ", ".join([f"{k}: {v}" for k, v in self.features.items()]) + "]"
         return s
 
-    def set_feature(self, feature, value):
+    def set_feature(self, feature: str, value: str) -> None:
         """
         Set the value of a feature on the card.
 
@@ -53,7 +55,7 @@ class Card:
 
         self.features[feature] = value
 
-    def get_feature(self, feature):
+    def get_feature(self, feature: str) -> str:
         """
         Get the value of a feature on the card.
 
@@ -66,7 +68,7 @@ class Card:
             raise ValueError(f"Feature '{feature}' not in card")
         return self.features[feature]
 
-    def compatible(self, other):
+    def compatible(self, other: 'Card') -> bool:
         """
         Determine if this card is compatible with another card.
 
@@ -83,7 +85,7 @@ class Card:
             and len(self.common_features(other.features)) > 0
         )
 
-    def common_features(self, other_features):
+    def common_features(self, other_features: dict[str, str]) -> dict[str, str]:
         """
         Find the common features between this card and some given features.
 
@@ -108,7 +110,8 @@ class Card:
                 common[feature] = self.features[feature]
         return common
 
-    def conflicting_features(self, other_features):
+    def conflicting_features(self, other_features: dict[str, str]) -> \
+        dict[str, tuple[str, str]]:
         """
         Find the conflicting features between this card and some given features.
 
@@ -126,4 +129,11 @@ class Card:
         Returns (dict of str to pair of strings): The conflicting features
            between the card and the given features.
         """
-        raise NotImplementedError("TODO")
+        conflicting = {}
+
+        for feature in self.features:
+            if feature in other_features:
+                if self.features[feature] != other_features[feature]:
+                    conflicting[feature] = (self.features[feature],
+                    other_features[feature])
+        return conflicting

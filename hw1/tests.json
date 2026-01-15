@@ -1,0 +1,160 @@
+{
+  "created": 1768501777.428176,
+  "duration": 0.46163392066955566,
+  "exitcode": 0,
+  "root": "/Users/tigoponcedeleon/cmsc14200-win-2026/cmsc-14200-coursework-tigoponcedeleon/hw1",
+  "environment": {},
+  "summary": {
+    "passed": 2,
+    "total": 2,
+    "collected": 12,
+    "deselected": 10
+  },
+  "collectors": [
+    {
+      "nodeid": "",
+      "outcome": "passed",
+      "result": [
+        {
+          "nodeid": "test_hw1_phase1.py",
+          "type": "MypyFile"
+        },
+        {
+          "nodeid": "test_hw1_phase1.py",
+          "type": "Module"
+        }
+      ]
+    },
+    {
+      "nodeid": "test_hw1_phase1.py",
+      "outcome": "passed",
+      "result": [
+        {
+          "nodeid": "test_hw1_phase1.py::mypy",
+          "type": "MypyFileItem",
+          "lineno": null
+        },
+        {
+          "nodeid": "test_hw1_phase1.py::mypy-status",
+          "type": "MypyStatusItem",
+          "lineno": null
+        }
+      ]
+    },
+    {
+      "nodeid": "test_hw1_phase1.py",
+      "outcome": "passed",
+      "result": [
+        {
+          "nodeid": "test_hw1_phase1.py::test_task1_digits_of_int[14200-expected0]",
+          "type": "Function",
+          "lineno": 19,
+          "deselected": true
+        },
+        {
+          "nodeid": "test_hw1_phase1.py::test_task1_digits_of_int[0-expected1]",
+          "type": "Function",
+          "lineno": 19,
+          "deselected": true
+        },
+        {
+          "nodeid": "test_hw1_phase1.py::test_task1_additive_persistence[1-0]",
+          "type": "Function",
+          "lineno": 25,
+          "deselected": true
+        },
+        {
+          "nodeid": "test_hw1_phase1.py::test_task1_additive_persistence[9876-2]",
+          "type": "Function",
+          "lineno": 25,
+          "deselected": true
+        },
+        {
+          "nodeid": "test_hw1_phase1.py::test_task1_digital_root[1-1]",
+          "type": "Function",
+          "lineno": 36,
+          "deselected": true
+        },
+        {
+          "nodeid": "test_hw1_phase1.py::test_task1_digital_root[9876-3]",
+          "type": "Function",
+          "lineno": 36,
+          "deselected": true
+        },
+        {
+          "nodeid": "test_hw1_phase1.py::test_task1_digital_roots_0_3",
+          "type": "Function",
+          "lineno": 47,
+          "deselected": true
+        },
+        {
+          "nodeid": "test_hw1_phase1.py::test_task1_digital_roots_0_10",
+          "type": "Function",
+          "lineno": 63,
+          "deselected": true
+        },
+        {
+          "nodeid": "test_hw1_phase1.py::test_task2[list_of_dicts0-expected0]",
+          "type": "Function",
+          "lineno": 81,
+          "deselected": true
+        },
+        {
+          "nodeid": "test_hw1_phase1.py::test_task3",
+          "type": "Function",
+          "lineno": 102,
+          "deselected": true
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "nodeid": "test_hw1_phase1.py::mypy",
+      "lineno": null,
+      "outcome": "passed",
+      "keywords": [
+        "mypy",
+        "test_hw1_phase1.py",
+        "hw1",
+        ""
+      ],
+      "setup": {
+        "duration": 7.633300265297294e-05,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.45065320799767505,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 7.787501090206206e-05,
+        "outcome": "passed"
+      }
+    },
+    {
+      "nodeid": "test_hw1_phase1.py::mypy-status",
+      "lineno": null,
+      "outcome": "passed",
+      "keywords": [
+        "mypy-status",
+        "mypy",
+        "test_hw1_phase1.py",
+        "hw1",
+        ""
+      ],
+      "setup": {
+        "duration": 5.433299520518631e-05,
+        "outcome": "passed"
+      },
+      "call": {
+        "duration": 0.0001912500010803342,
+        "outcome": "passed"
+      },
+      "teardown": {
+        "duration": 5.2458010031841695e-05,
+        "outcome": "passed"
+      }
+    }
+  ]
+}

@@ -23,4 +23,11 @@ def merge_dictionaries(dicts: list[dict[str, int]]) -> dict[str, int]:
 
     Returns: Merged dictionary
     """
-    raise NotImplementedError("todo: merge_dictionaries")
+    biggest_dict: dict[str, int] = {}
+    
+    for d in dicts:
+        for key in d:
+            if key not in biggest_dict or d[key] > biggest_dict[key]:
+                biggest_dict[key] = d[key]
+    
+    return biggest_dict

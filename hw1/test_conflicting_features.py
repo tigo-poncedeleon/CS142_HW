@@ -21,7 +21,9 @@ def test_task4_no_overlapping_features() -> None:
     Check that conflicting_features returns the correct value (which is
     the empty dictionary).
     """
-    raise NotImplementedError("TODO: test_no_overlapping_features")
+    card1 = Card({"color": "red", "shape": "circle", "number": "3"})
+    card2 = Card({"height": "7", "name": "john", "age": "25"})
+    assert card1.conflicting_features(card2.features) == {}
 
 
 def test_task4_no_conflicting_features() -> None:
@@ -30,7 +32,9 @@ def test_task4_no_conflicting_features() -> None:
     no conflicting features. Check that conflicting_features returns
     the correct value (which is the empty dictionary).
     """
-    raise NotImplementedError("TODO: test_no_conflicting_features")
+    card1 = Card({"color": "red", "shape": "circle", "number": "3"})
+    card2 = Card({"color": "red", "name": "john", "age": "25"})
+    assert card1.conflicting_features(card2.features) == {}
 
 
 def test_task4_one_conflicting_feature() -> None:
@@ -42,7 +46,9 @@ def test_task4_one_conflicting_feature() -> None:
     Check that conflicting_features returns a dictionary that maps "number"
     to a pair with "1" and "7".
     """
-    raise NotImplementedError("TODO: test_one_conflicting_feature")
+    card1 = Card({"shape": "square", "number": "1", "size": "large"})
+    card2 = Card({"shape": "square", "number": "7", "age": "25"})
+    assert card1.conflicting_features(card2.features) == {'number': ('1', '7')}
 
 
 def test_task4_two_conflicting_features() -> None:
@@ -50,4 +56,7 @@ def test_task4_two_conflicting_features() -> None:
     Write a test that creates two cards with three conflicting features,
     and check that conflicting_features returns the correct value.
     """
-    raise NotImplementedError("TODO: test_two_conflicting_features")
+    card1 = Card({"shape": "square", "number": "1", "size": "l"})
+    card2 = Card({"shape": "box", "number": "7", "size": "s"})
+    assert card1.conflicting_features(card2.features) == \
+        {'shape': ('square', 'box'), 'number': ('1', '7'), 'size': ('l', 's')}

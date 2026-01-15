@@ -26,4 +26,18 @@ def increasing_paths(t: TreeNode) -> list[list[int]]:
        of root-to-leaf values) where the values in the path are in increasing
        order
     """
-    raise NotImplementedError("todo: increasing_paths")
+    results = []
+
+    def tree_path_lists(current_node: TreeNode, path_list: list[int]) -> None:
+        new_path = path_list + [current_node.value]
+        
+        if not current_node.children:
+            results.append(new_path)
+        else:
+            for child in current_node.children:
+                if child.value > current_node.value:
+                    tree_path_lists(child, new_path)
+    
+    tree_path_lists(t, [])
+    return results
+

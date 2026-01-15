@@ -65,7 +65,7 @@ import pygame
 
 # In our example, we will be alternating between red, blue, and green
 # circles. We explain the meaning of these 3-tuples further below.
-CIRCLE_COLORS = [(255, 0, 0), (0, 255, 0), (0, 0, 255)]
+CIRCLE_COLORS = [(20, 190, 250), (20, 190, 250), (20, 190, 250)]
 
 
 class Clicker:
@@ -79,6 +79,7 @@ class Clicker:
     surface: pygame.Surface
     clock: pygame.time.Clock
 
+    
     def __init__(self) -> None:
         """
         The constructor initializes the Pygame modules, sets up the display
@@ -87,6 +88,8 @@ class Clicker:
 
         # List to store the positions of circles
         self.circles = []
+        
+        self.radius = 50
 
         # Initialize all imported Pygame modules
         # We must include this in any PyGame application
@@ -109,6 +112,7 @@ class Clicker:
 
         # Begin the event loop
         self.run_event_loop()
+
 
     def run_event_loop(self) -> None:
         """
@@ -163,6 +167,40 @@ class Clicker:
 
                     # print(f"Mouse clicked at position {event.pos}")
 
+                elif event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_LEFT:
+                        new_pos = []
+                        for x, y in self.circles:
+                            new_pos.append((x - 10,y))
+                        self.circles = new_pos
+                    elif event.key == pygame.K_RIGHT:
+                        new_pos = []
+                        for x, y in self.circles:
+                            new_pos.append((x + 10,y))
+                        self.circles = new_pos
+                    elif event.key == pygame.K_DOWN:
+                        new_pos = []
+                        for x, y in self.circles:
+                            new_pos.append((x,y + 10))
+                        self.circles = new_pos
+                    elif event.key == pygame.K_UP:
+                        new_pos = []
+                        for x, y in self.circles:
+                            new_pos.append((x,y - 10))
+                        self.circles = new_pos
+
+                    elif event.key == pygame.K_SPACE:
+                        if self.radius > 4:
+                            self.radius -= 1
+                    
+                    elif event.key == pygame.K_ESCAPE:
+                        self.circles = []
+                        self.radius = 50
+
+                    elif event.key == pygame.K_q:
+                        pygame.quit()
+                        sys.exit(0)
+
             # Once we're done processing events, we redraw the window:
             self.draw_window()
 
@@ -172,6 +210,7 @@ class Clicker:
             # because it's spending all its time constantly redrawing the
             # window)
             self.clock.tick(24)
+
 
     def draw_window(self) -> None:
         """
@@ -187,16 +226,16 @@ class Clicker:
         # Fill the surface with a grey color
         # (128, 128, 128) is an RGB (Red Green Blue) color code,
         # specifying the amount of each color on a scale from 0 to 255.
-        self.surface.fill((128, 128, 128))
+        self.surface.fill((200, 100, 0))
 
         # For each circle in our list of circles, draw the circle.
-        for i, circle in enumerate(self.circles):
+        for i, center in enumerate(self.circles):
             # Alternate circle colors between red, green, and blue
             color = CIRCLE_COLORS[i % 3]
 
             # Use pygame.draw.circle to draw a circle
-            pygame.draw.circle(self.surface, color=color,
-                               center=circle, radius=20)
+            pygame.draw.circle(self.surface, color,
+                               center, self.radius)
 
         # Instruct PyGame to actually refresh the window with
         # the elements we have just drawn
