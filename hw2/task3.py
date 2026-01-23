@@ -112,12 +112,21 @@ class BSTNodePre(BST):
         self._left = left
         self._right = right
         ## TODO: Add precomputation code here in the constructor...
-        self._num_nodes = 'fixme'
-        self._height = 'fixme'
-        self._min = 'fixme'
-        self._max = 'fixme'
-        self._mean = 'fixme'
-        self._median = 'fixme'
+        self._num_nodes = 1 + left.num_nodes() + right.num_nodes()
+        self._height = 1 + max(left.height(), right.height())
+
+        left_min = left.min()
+        self._min = left_min if left_min is not None else n
+        right_max = right.max()
+        self._max = right_max if right_max is not None else n
+
+        elements = self.elements()
+        m = task1.mean(elements)
+        assert m is not None
+        self._mean = m
+        med = task1.median(elements)
+        assert med is not None
+        self._median = med
         
     def is_empty(self) -> bool:
         """See BST"""

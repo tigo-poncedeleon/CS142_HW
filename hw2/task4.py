@@ -28,4 +28,11 @@ def int_to_path(i: int) -> Path:
 
     Raises: ValueError, if i is negative
     """
-    raise NotImplementedError('TODO: int_to_path')
+    if i < 0:
+        raise ValueError("negative tree index")
+    if i == 0:
+        return []
+    if i % 2 == 0:
+        return int_to_path((i // 2) -1) + [Step.RIGHT]
+    else:
+        return int_to_path(i // 2) + [Step.LEFT]

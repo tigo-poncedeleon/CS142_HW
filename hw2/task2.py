@@ -106,11 +106,11 @@ class BSTNode(BST):
 
     def is_empty(self) -> bool:
         """See BST"""
-        raise NotImplementedError('TODO: is_empty')
+        return False
 
     def is_leaf(self) -> bool:
         """See BST"""
-        raise NotImplementedError('TODO: is_leaf')
+        return self._left.is_empty() and self._right.is_empty()
 
     def root(self) -> int:
         """See BST"""
@@ -126,15 +126,18 @@ class BSTNode(BST):
 
     def num_nodes(self) -> int:
         """See BST"""
-        raise NotImplementedError('TODO: num_nodes')
+        return 1 + self._left.num_nodes() + self._right.num_nodes()
 
     def height(self) -> int:
         """See BST"""
-        raise NotImplementedError('TODO: height')
+        return 1 + max(self._left.height(), self._right.height())
+
 
     def elements(self) -> list[int]:
         """See BST"""
-        raise NotImplementedError('TODO: elements')
+        elements_lst = [self._root]
+
+        return self._left.elements() + elements_lst + self._right.elements()
 
     def contains(self, n: int) -> bool:
         """See BST"""
@@ -158,19 +161,23 @@ class BSTNode(BST):
         """
         Implements BST.min, exploiting BST ordering property for efficiency.
         """
-        raise NotImplementedError('TODO: min')
+        if self._left.is_empty():
+            return self.root()
+        return self._left.min()
 
     def max(self) -> int|None:
         """
         Implements BST.max, exploiting BST ordering property for efficiency.
         """
-        raise NotImplementedError('TODO: max')
+        if self._right.is_empty():
+            return self.root()
+        return self._right.max()
 
     def mean(self) -> float|None:
         """See BST"""
-        raise NotImplementedError('TODO: mean')
+        return task1.mean(self.elements())
 
     def median(self) -> int|tuple[int,int]|None:
         """See BST"""
-        raise NotImplementedError('TODO: median')
+        return task1.median(self.elements())
 

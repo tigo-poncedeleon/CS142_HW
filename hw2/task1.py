@@ -19,7 +19,10 @@ def mean(nums: list[int]) -> float|None:
     Inputs:
         nums (list[int]): Not necessarily in sorted order
     """
-    raise NotImplementedError('TODO: mean')
+    if len(nums) == 0:
+        return None
+    else:
+        return sum(nums) / len(nums)
 
 def median(nums: list[int]) -> tuple[int,int]|int|None:
     """
@@ -31,7 +34,14 @@ def median(nums: list[int]) -> tuple[int,int]|int|None:
     Returns (float): The middlemost element. If the list has even length,
         the result is the pair of the two middlemost elements.
     """
-    raise NotImplementedError('TODO: median')
+    nums.sort()
+
+    if len(nums) == 0:
+        return None
+    elif len(nums) % 2 == 0:
+        return (nums[(len(nums)//2) - 1], nums[len(nums)//2])
+    else:
+        return nums[(len(nums) // 2)]
 
 def mode(nums: list[int]) -> list[int]:
     """
@@ -42,5 +52,22 @@ def mode(nums: list[int]) -> list[int]:
 
     Returns (list[int]): The most common element(s)
     """
-    raise NotImplementedError('TODO: mean')
+    if len(nums) == 0:
+        return []
+    else:
+        count = {}
+        for item in nums:
+            if item not in count:
+                count[item] = 1
+            else:
+                count[item] += 1
+    
+    max_value = max(count.values())
+    
+    result = []
+    for key, value in count.items():
+        if value == max_value:
+            result.append(key)
+
+    return result
 
