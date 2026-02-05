@@ -156,28 +156,32 @@ def variations(graph: UndirectedGraph, start: str, distance: int,
     if distance == 0:
         return {start} if graph.is_actual_word(start) else set()
 
-    visited = {start}
-    current_layer = {start}
+    visited = {(start, frozenset())}
+    current_layer = {(start, frozenset())}
 
     for _ in range(distance):
         next_layer = set()
-        for word in current_layer:
+        for word, changed_indices in current_layer:
             for neighbor in graph.adjacent(word):
-                if neighbor not in visited:
-                    next_layer.add(neighbor)
+                idx = -1
+                for i in range(len(word)):
+                    if word[i] != neighbor[i]:
+                        idx = i
+                        break
+
+                if same_spot or (idx not in changed_indices):
+                    new_indices = changed_indices | {idx}
+                    state = (neighbor, frozenset(new_indices))
+
+                    if state not in visited:
+                        visited.add(state)
+                        next_layer.add(state)
         
         if not next_layer:
             return set()
-
-        visited.update(next_layer)
         current_layer = next_layer
 
-    real_variations = set()
-    for word in current_layer:
-        if graph.is_actual_word(word):
-            real_variations.add(word)
-        
-    return real_variations
+    return {w for w, indices in current_layer if graph.is_actual_word(w)}
 
 
 def shortest_word_path(

@@ -17,11 +17,19 @@ class SlidingPuzzle:
   
     def __str__(self) -> str:
         """Present the puzzle for gameplay."""
-        raise NotImplementedError('__str__')
+        return str(self.puzzle)
 
     def up(self) -> None:
         """Move a tile up if possible (otherwise do nothing)."""
-        raise NotImplementedError('up')
+        for n in range(0,4):
+            if self.puzzle[n] == "0":
+                return "Not possible move"
+        current_index = self.puzzle.index(0)
+        self.puzzle[current_index] = self.puzzle[current_index - 4]
+        self.puzzle[current_index - 4] = 0
+        
+
+
   
     def down(self) -> None:
         """Move a tile down if possible."""
