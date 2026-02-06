@@ -14,6 +14,7 @@ Online resources consulted:
 import csv
 from typing import Set
 from enum import Enum
+import math
 
 
 Metric = Enum("Metric", ["Distance", "Time", "Toll", "Ugly"])
@@ -60,9 +61,25 @@ class Edge:
         self.toll = toll
         self.ugly = ugly
 
+
     def weight(self, metric: Metric) -> float:
         """Return the edge weight according to the desired metric"""
-        raise NotImplementedError
+        distance = math.sqrt \
+        (((self.a.x - self.b.x)**2) + ((self.a.y - self.b.y)**2))
+
+        if metric == Metric.Distance:
+            return distance
+        elif metric == Metric.Time:
+            if self.speed > 0:
+                return distance / self.speed
+            else:
+                raise ValueError("Speed must be positive to compute time")
+        elif metric == Metric.Toll:
+            return float(self.toll)
+        elif metric == Metric.Ugly:
+            return float(self.ugly)
+        else:
+            raise ValueError(f"Unknown metric: {metric}")
 
 
 class WeightedGraph:
@@ -70,6 +87,8 @@ class WeightedGraph:
 
     # maps from vertex name to vertex object
     vertices: dict[str, Vertex]
+    cityfile: str
+    roadfile: str
 
     def __init__(self, cityfile: str, roadfile: str):
         """Constructor.
@@ -79,4 +98,31 @@ class WeightedGraph:
            Road file contains lines in the format:
                City A,City B,Speed,Toll,Ugliness
         """
-        raise NotImplementedError
+        self.vertices = {}
+
+        with open (cityfile, "r") as file:
+            reader = csv.reader(file)
+            for row in reader:
+                name, x, y = row[0], int(row[1]), int(row[2])
+                self.vertices[name] = Vertex(name, x, y)
+
+        with open (roadfile, "r") as file:
+            reader = csv.reader(file)
+            for row in reader:
+                location_one, location_two = row[0], row[1]
+                speed, toll, ugly = int(row[2]), int(row[3]), int(row[4])
+        
+                loc_one = self.vertices[location_one]
+                loc_two = self.vertices[location_two]
+
+                new_edge = Edge(loc_one, loc_two, speed, toll, ugly)
+
+                loc_one.edges.add(new_edge)
+                loc_two.edges.add(new_edge)
+
+
+
+
+
+
+
