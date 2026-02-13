@@ -26,13 +26,31 @@ class TerminalBarChart(BarChart):
         self.console = Console()
 
     def draw(self):
+        deco = "Decorated_Athletes"
 
-        table = Table(title="Animated Bar Chart", show_header=True)
+        table = Table(title=f"Animated Bar Chart — {self.year}", show_header=True)
         table.add_column("Country", justify="left")
         table.add_column("Decorated Athletes", justify="right")
         
         char = "[red on red]_[/]"
 
-        raise NotImplementedError('TerminalBarChart.draw')
-        
-        # return table
+        data = list(self.current_data)
+        if not data:
+            return table
+
+        data_sorted = sorted(data, key=lambda d: d.get(deco, 0), reverse=True)
+
+        max_val = max(float(d.get(deco, 0)) for d in data_sorted)
+        if max_val <= 0:
+            max_val = 1.0
+
+        for item in data_sorted:
+            noc = str(item.get("NOC", ""))
+            val = float(item.get(deco, 0))
+
+            bar_len = int((val / max_val) * self.max_bar_width)
+            bar = char * bar_len
+
+            table.add_row(f"{noc} {bar}", f"{val:.1f}")
+
+        return table

@@ -30,3 +30,6 @@ class BarChart():
 
             if abs(diff) < 0.01:
                 self.current_data[i] = self.target_data[i]
+
+    def draw(self) -> None:
+        raise NotImplementedError

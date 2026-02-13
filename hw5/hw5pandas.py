@@ -29,7 +29,13 @@ def filter_data(starting_df: pd.DataFrame) -> pd.DataFrame:
     4. Remove any rows that would cause you to over-count the number
        of decorated athletes
     """
-    raise NotImplementedError('filter_data')
+    filtered_df = (
+        starting_df[["ID", "Name", "Year", "NOC", "Season", "Medal"]]
+        .query("Season == 'Winter'")
+        .dropna(subset=["Medal"])
+        .drop_duplicates(subset=["ID", "Year", "NOC"])
+    )
+    return filtered_df
 
 
 def create_medal_data(filtered_df: pd.DataFrame) -> pd.DataFrame:
@@ -39,7 +45,12 @@ def create_medal_data(filtered_df: pd.DataFrame) -> pd.DataFrame:
     of the winter olympics with the columns Year, NOC, and
     Decorated_Athletes.
     """
-    raise NotImplementedError('create_medal_data')
+    medal_counts = filtered_df.groupby(['Year', 'NOC']).size()
+    medal_counts_df = medal_counts.reset_index(name='Decorated_Athletes')
+    result_df = medal_counts_df.sort_values(by='Year', ascending=True)
+
+    return result_df
+
 
 
 def create_ranking_dict(medal_data: pd.DataFrame) -> dict:
@@ -54,4 +65,18 @@ def create_ranking_dict(medal_data: pd.DataFrame) -> dict:
       {'Decorated_Athletes': 9, 'Flag': 'finland.bmp', 'NOC': 'FIN'}
     ]}
     """
-    raise NotImplementedError('create_ranking_dict')
+    full_data = pd.merge(medal_data, NOC_name, on="NOC", how="left")
+    ranking_dict = {}
+    full_data = full_data.rename(columns={'image': 'Flag'})
+
+    for year in sorted(full_data['Year'].unique()):
+        top_5 = (
+            full_data[full_data['Year'] == year]
+            .sort_values(by='Decorated_Athletes', ascending=False)
+            .head(5)
+        )
+
+        ranking_dict[year] = top_5[['Decorated_Athletes', 'Flag', 'NOC']].to_dict(orient='records')
+
+    return ranking_dict
+
